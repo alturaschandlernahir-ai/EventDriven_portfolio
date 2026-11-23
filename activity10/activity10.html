@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class = "body">
+    <h1 class = "h1">HTML DOM Events</h1>
+    <h2 class = "h2">The onmouseover event</h2>
+    <p class = "p2">
+      this example demonstrate the difference betweeen on mousecenter,
+      onmouseover and onmouseenter events.
+    </p>
+    <div class="box1" onmousemove="myMoveFunction()">
+      <p>onmousemove</p>
+      <p id="demo1">Mouse over me!</p>
+    </div>
+    <div class="box2" onmouseenter="myEnterFunction()">
+      <p>onmouseenter</p>
+      <p id="demo2">Mouse over me!</p>
+    </div>
+    <div class="box3" onmouseover="myOverFunction()">
+      <p>onmouseover</p>
+      <p id="demo3">Mouse over me!</p>
+    </div>
+    <p class = "p3">
+      The onmousemove enent occurs every time the mouse pointer is moved over an
+      element.
+   <br>
+      The mouseenter event only occurs when the mouse pointer enters an element.
+   <br>
+      The onmouseover event occurs when the mouse pointer enters an div element.
+    </p>
+  </body>
+</html>
