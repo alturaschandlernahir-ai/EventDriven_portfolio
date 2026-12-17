@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact a student web developer in Bukidnon.">
+  <title>Contact | Chandler B. Alturas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <!-- Shared responsive navigation with this page marked active. -->
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main navigation">
+      <a class="brand" href="../index.html">C<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-menu">
+        <a href="home.html">Home / About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <!-- Contact introduction and message form. The form is UI-only on static hosting. -->
+    <section class="page-intro">
+      <p class="eyebrow">SAY HELLO</p>
+      <h1>Let’s start a <span class="text-accent">conversation.</span></h1>
+      <p class="lead">Have a question, idea, or just want to connect? I’d be happy to hear from you.</p>
+    </section>
+    <section class="contact-grid">
+      <div class="contact-details">
+        <h2>Get in touch</h2>
+        <p class="contact-subtitle">Use the details below to reach me. Replace these examples with your preferred contact information.</p>
+        <a class="contact-method" href="mailto:Alturas.chandlernahir@gmail.com"><span class="contact-icon" aria-hidden="true">@</span><span><small>EMAIL</small><strong>Alturas.chandlernahir@gmail.com</strong></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+        <a class="contact-method" href="tel:+639093231895"><span class="contact-icon" aria-hidden="true">⌕</span><span><small>PHONE</small><strong>0909 323 1895</strong></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+        <a class="contact-method" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">f</span><span><small>FACEBOOK</small><strong>Chandler B. Alturas</strong></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+        <a class="contact-method" href="https://github.com/alturaschandlernahir-ai" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">⌘</span><span><small>GITHUB</small><strong>alturaschandlernahir-ai</strong></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <h2>Send a message</h2>
+        <p class="contact-subtitle">This demo form validates your entries but does not send or store messages.</p>
+        <label for="contact-name">Your name</label>
+        <input id="contact-name" name="name" type="text" placeholder="Chandler B. Alturas" required>
+        <label for="contact-email">Email address</label>
+        <input id="contact-email" name="email" type="email" placeholder="jane@example.com" required>
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="4" placeholder="What would you like to talk about?" required></textarea>
+        <button class="button button-primary form-submit" type="submit">Validate message <span aria-hidden="true">→</span></button>
+        <p class="form-disclaimer">Static-site demo · No message is sent</p>
+      </form>
+    </section>
+
+    <!-- A location selector lets the embedded map show at least five places. -->
+    <section class="map-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">GOOGLE MAPS</p><h2>Explore five locations</h2></div>
+      </div>
+      <div class="map-location-list" aria-label="Map locations">
+        <button class="map-location is-active" type="button" data-query="Northern Bukidnon State College, Manolo Fortich, Bukidnon, Philippines">Northern Bukidnon State College</button>
+        <button class="map-location" type="button" data-query="Libona National High School, Libona, Bukidnon, Philippines">Libona National High School</button>
+        <button class="map-location" type="button" data-query="Crossing Elementary School, Bukidnon, Philippines">Crossing Elementary School</button>
+        <button class="map-location" type="button" data-query="Libona Municipal Hall, Libona, Bukidnon, Philippines">Libona Municipal Hall</button>
+        <button class="map-location" type="button" data-query="Bukidnon Provincial Capitol, Malaybalay, Bukidnon, Philippines">Bukidnon Provincial Capitol</button>
+      </div>
+      <iframe
+        class="google-map-frame"
+        src="https://www.google.com/maps?q=Northern%20Bukidnon%20State%20College%2C%20Manolo%20Fortich%2C%20Bukidnon%2C%20Philippines&output=embed"
+        title="Google Maps location: Northern Bukidnon State College"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span data-current-year></span> Chandler B. Alturas</span><a href="../index.html">Back to welcome page <span aria-hidden="true">↑</span></a></div></footer>
+</body>
+</html>

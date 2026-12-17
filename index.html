@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student web developer's personal portfolio.">
+  <title>Welcome | Chandler B. Alturas</title>
+  <!-- Load the shared stylesheet from the site root. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- The same responsive navigation is used throughout the site. -->
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html">C<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-menu">
+        <a href="pages/home.html">Home / About</a>
+        <a href="pages/portfolio.html">Portfolio</a>
+        <a href="pages/contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- A welcoming introduction with clear routes into the portfolio. -->
+    <section class="welcome-hero container">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR PROJECTS</p>
+        <h1>Hi, I'm <span>Chandler.</span></h1>
+        <p class="lead"><strong>BSIT Student &amp; Vibecoder.</strong> I design and build practical digital experiences through coding, creativity, and prompt engineering.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="pages/portfolio.html">View my work <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="pages/contact.html">Get in touch</a>
+        </div>
+        <p class="hero-note">12+ class activities · 2nd Year BSIT · NBSC</p>
+      </div>
+      <div class="hero-art">
+        <img class="hero-profile-photo" src="assets/images/profile.jpeg" alt="Chandler B. Alturas">
+        <span class="floating-tag hero-photo-label">Open to projects</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><span>© <span data-current-year></span> Chandler B. Alturas</span><span>Made with curiosity in Bukidnon.</span></div>
+  </footer>
+</body>
+</html>
