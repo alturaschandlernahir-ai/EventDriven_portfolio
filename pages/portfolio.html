@@ -12,18 +12,22 @@
   <link rel="stylesheet" href="../css/styles.css">
   <script src="../js/script.js" defer></script>
 </head>
-<body>
+<body data-site-root="../">
   <!-- Shared responsive navigation with this page marked active. -->
   <header class="site-header">
     <nav class="site-nav container" aria-label="Main navigation">
       <a class="brand" href="../index.html">C<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
-        <span></span><span></span><span></span>
-      </button>
       <div class="nav-links" id="primary-menu">
         <a href="home.html">Home / About</a>
         <a href="portfolio.html" aria-current="page">Portfolio</a>
         <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-controls">
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span aria-hidden="true">☼</span><span class="theme-toggle-label">Light</span></button>
+        <button class="command-trigger nav-command-trigger" type="button" aria-label="Open command palette"><span aria-hidden="true">⌕</span><kbd>Ctrl K</kbd></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </nav>
   </header>
@@ -37,7 +41,13 @@
     </section>
 
     <!-- Each card links directly to an existing project file in this workspace. -->
-    <section class="project-grid" aria-label="Portfolio projects">
+    <div class="project-filters" role="group" aria-label="Filter portfolio projects">
+      <button class="project-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="project-filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+      <button class="project-filter" type="button" data-filter="classwork" aria-pressed="false">Classwork</button>
+      <button class="project-filter" type="button" data-filter="experiments" aria-pressed="false">Experiments</button>
+    </div>
+    <section class="project-grid" id="projects" aria-label="Portfolio projects">
       <article class="project-card">
         <div class="project-visual visual-lilac"><span class="project-number">01</span><div class="visual-browser"><span></span><span></span><span></span><div class="visual-lines"><i></i><i></i><i></i></div></div><span class="visual-label">ROOT PROJECT</span></div>
         <div class="project-info"><div class="project-meta"><span>CLASS ACTIVITY</span><span>01</span></div><h2>Activity 1</h2><p>Open the original Activity 1 project from the workspace root.</p>
@@ -121,11 +131,11 @@
     <aside class="portfolio-note"><span class="note-icon" aria-hidden="true">✦</span><p><strong>All current workspace activities are linked above.</strong> Open any card to view that project in a new tab.</p></aside>
 
     <!-- Keep this external website separate from the local class activity links. -->
-    <section class="content-section" aria-labelledby="other-projects-heading">
+    <section class="content-section" id="other-projects-section" aria-labelledby="other-projects-heading">
       <div class="section-heading">
         <div><p class="eyebrow">BEYOND CLASS ACTIVITIES</p><h2 id="other-projects-heading">Other projects</h2></div>
       </div>
-      <div class="project-grid" aria-label="Other projects">
+      <div class="project-grid" id="other-projects-grid" aria-label="Other projects">
         <article class="project-card">
           <div class="project-visual visual-mint">
             <span class="project-number">WEB</span>
@@ -167,8 +177,49 @@
         </article>
       </div>
     </section>
+
+    <section class="content-section github-section" aria-labelledby="github-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">RECENTLY UPDATED</p><h2 id="github-heading">Latest on GitHub</h2></div>
+      </div>
+      <p class="github-status" id="github-status" role="status" aria-live="polite">Loading public repositories...</p>
+      <div class="github-repo-grid" id="github-repos"></div>
+    </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><span>© <span data-current-year></span> Chandler B. Alturas</span><a href="contact.html">Have a project in mind? <span aria-hidden="true">→</span></a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span data-current-year></span> Chandler B. Alturas</span><a href="contact.html">Have a project in mind? <span aria-hidden="true">→</span></a><button class="command-trigger footer-command-trigger" type="button" aria-label="Open command palette"><span>Quick jump</span><kbd>Ctrl K</kbd></button></div></footer>
+
+  <dialog class="case-study-dialog" id="case-study-dialog" aria-labelledby="case-study-title">
+    <div class="case-study-panel">
+      <button class="dialog-close" type="button" aria-label="Close case study">×</button>
+      <p class="eyebrow">PROJECT CASE FILE</p>
+      <h2 id="case-study-title"></h2>
+      <div class="tag-list case-study-tech" id="case-study-tech" aria-label="Technologies used"></div>
+      <div class="case-study-copy">
+        <section>
+          <h3>Problem / Goal</h3>
+          <p id="case-study-problem"></p>
+        </section>
+        <section>
+          <h3>Key Challenges &amp; What I Fixed</h3>
+          <p id="case-study-challenges"></p>
+        </section>
+      </div>
+      <div class="case-study-links">
+        <a class="button button-primary" id="case-study-demo" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" id="case-study-repo" target="_blank" rel="noopener noreferrer">GitHub Repo <span aria-hidden="true">↗</span></a>
+        <span class="demo-unavailable" id="case-study-demo-unavailable" hidden>No live demo linked yet.</span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="command-dialog" id="command-dialog" aria-labelledby="command-title">
+    <div class="command-panel">
+      <div class="command-search-row"><label class="visually-hidden" id="command-title" for="command-search">Search pages and commands</label><span aria-hidden="true">⌕</span><input id="command-search" type="search" placeholder="Jump to a page or run a command..." autocomplete="off"><kbd>ESC</kbd></div>
+      <p class="command-caption">NAVIGATION &amp; ACTIONS</p>
+      <ul class="command-results" id="command-results" role="listbox" aria-label="Available commands"></ul>
+      <p class="command-shortcuts"><kbd>↑</kbd> <kbd>↓</kbd> to navigate <span>·</span> <kbd>Enter</kbd> to select</p>
+    </div>
+  </dialog>
 </body>
 </html>

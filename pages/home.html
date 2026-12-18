@@ -12,32 +12,55 @@
   <link rel="stylesheet" href="../css/styles.css">
   <script src="../js/script.js" defer></script>
 </head>
-<body>
+<body data-site-root="../">
   <!-- Site navigation: the active page is marked for sighted and screen-reader users. -->
   <header class="site-header">
     <nav class="site-nav container" aria-label="Main navigation">
       <a class="brand" href="../index.html">C<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
-        <span></span><span></span><span></span>
-      </button>
       <div class="nav-links" id="primary-menu">
         <a href="home.html" aria-current="page">Home / About</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-controls">
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span aria-hidden="true">☼</span><span class="theme-toggle-label">Light</span></button>
+        <button class="command-trigger nav-command-trigger" type="button" aria-label="Open command palette"><span aria-hidden="true">⌕</span><kbd>Ctrl K</kbd></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </nav>
   </header>
 
   <main class="container page-content">
     <!-- Profile introduction. Replace the image and sample name with your own. -->
-    <section class="profile-panel">
+    <section class="profile-panel" id="about" aria-labelledby="about-heading">
       <div class="profile-photo-wrap">
-        <img class="profile-photo" src="../assets/images/profile.jpeg" alt="Chandler B. Alturas">
+        <div class="profile-carousel profile-carousel-about" data-profile-carousel role="region" aria-label="Profile photos">
+          <div class="profile-carousel-track" data-carousel-track tabindex="0" aria-label="Use the left and right arrow keys to browse photos">
+            <div class="profile-carousel-slide" role="group" aria-label="Photo 1 of 2">
+              <img class="profile-photo" src="../assets/images/profile.jpeg" alt="Chandler B. Alturas">
+            </div>
+            <div class="profile-carousel-slide" role="group" aria-label="Photo 2 of 2">
+              <img class="profile-photo" src="../assets/images/profile-cycling.jpg" alt="Chandler B. Alturas wearing cycling gear">
+            </div>
+          </div>
+          <div class="profile-carousel-controls" role="group" aria-label="Profile photo controls">
+            <button class="profile-carousel-arrow" type="button" data-carousel-prev aria-label="Previous photo"><span aria-hidden="true">←</span></button>
+            <div class="profile-carousel-dots" role="group" aria-label="Choose a profile photo">
+              <button class="profile-carousel-dot" type="button" data-carousel-dot aria-label="Show photo 1" aria-current="true"></button>
+              <button class="profile-carousel-dot" type="button" data-carousel-dot aria-label="Show photo 2"></button>
+            </div>
+            <button class="profile-carousel-arrow" type="button" data-carousel-next aria-label="Next photo"><span aria-hidden="true">→</span></button>
+            <span class="profile-carousel-hint">Swipe to see more</span>
+          </div>
+          <span class="visually-hidden" data-carousel-status aria-live="polite">Photo 1 of 2</span>
+        </div>
         <span class="photo-caption">A little about me</span>
       </div>
       <div class="profile-copy">
         <p class="eyebrow">ABOUT ME</p>
-        <h1>Hello, I’m <span class="text-accent">Chandler B. Alturas.</span></h1>
+        <h1 id="about-heading">Hello, I’m <span class="text-accent secret-name-trigger" data-secret-url="../secret.html" role="button" tabindex="0" aria-label="Chandler B. Alturas">Chandler B. Alturas.</span></h1>
         <!-- Add your About Me description here -->
         <p class="lead">I’m a BSIT student and vibecoder who enjoys learning, experimenting, and turning ideas into digital experiences.</p>
         <p class="degree-label"><span aria-hidden="true">✦</span> 2nd Year BSIT student · Northern Bukidnon State College</p>
@@ -108,6 +131,14 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><span>© <span data-current-year></span> Chandler B. Alturas</span><a href="contact.html">Let’s connect <span aria-hidden="true">→</span></a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><span>© <span data-current-year></span> Chandler B. Alturas</span><a href="contact.html">Let’s connect <span aria-hidden="true">→</span></a><button class="command-trigger footer-command-trigger" type="button" aria-label="Open command palette"><span>Quick jump</span><kbd>Ctrl K</kbd></button></div></footer>
+  <dialog class="command-dialog" id="command-dialog" aria-labelledby="command-title">
+    <div class="command-panel">
+      <div class="command-search-row"><label class="visually-hidden" id="command-title" for="command-search">Search pages and commands</label><span aria-hidden="true">⌕</span><input id="command-search" type="search" placeholder="Jump to a page or run a command..." autocomplete="off"><kbd>ESC</kbd></div>
+      <p class="command-caption">NAVIGATION &amp; ACTIONS</p>
+      <ul class="command-results" id="command-results" role="listbox" aria-label="Available commands"></ul>
+      <p class="command-shortcuts"><kbd>↑</kbd> <kbd>↓</kbd> to navigate <span>·</span> <kbd>Enter</kbd> to select</p>
+    </div>
+  </dialog>
 </body>
 </html>
