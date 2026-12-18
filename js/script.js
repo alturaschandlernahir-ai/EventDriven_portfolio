@@ -305,65 +305,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Fetch a few public repositories and provide a friendly fallback when unavailable.
-  const githubRepoList = document.querySelector("#github-repos");
-  if (githubRepoList) {
-    const githubStatus = document.querySelector("#github-status");
-    // This matches the GitHub username already shown on the Contact page.
-    const githubUsername = "alturaschandlernahir-ai";
-    const githubUrl = "https://api.github.com/users/" + encodeURIComponent(githubUsername) + "/repos?sort=updated&per_page=4";
-
-    fetch(githubUrl, { headers: { Accept: "application/vnd.github+json" } })
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error("GitHub returned status " + response.status);
-        }
-        return response.json();
-      })
-      .then(function (repositories) {
-        githubRepoList.replaceChildren();
-        if (!Array.isArray(repositories) || repositories.length === 0) {
-          githubStatus.textContent = "No public repositories were found yet.";
-          return;
-        }
-
-        repositories.slice(0, 4).forEach(function (repository) {
-          const card = document.createElement("article");
-          card.className = "github-repo-card";
-
-          const title = document.createElement("h3");
-          const link = document.createElement("a");
-          link.href = repository.html_url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = repository.name;
-          title.appendChild(link);
-          card.appendChild(title);
-
-          const description = document.createElement("p");
-          description.textContent = repository.description || "No description added yet.";
-          card.appendChild(description);
-
-          const language = document.createElement("span");
-          language.className = "repo-language";
-          language.textContent = repository.language || "Language not listed";
-          card.appendChild(language);
-          githubRepoList.appendChild(card);
-        });
-        githubStatus.textContent = "Four recently updated public repositories.";
-      })
-      .catch(function (error) {
-        console.warn("The GitHub repository list could not be loaded.", error);
-        githubStatus.textContent = "Repository list is unavailable right now. Visit the GitHub profile to browse projects.";
-        const profileLink = document.createElement("a");
-        profileLink.href = "https://github.com/" + githubUsername;
-        profileLink.target = "_blank";
-        profileLink.rel = "noopener noreferrer";
-        profileLink.textContent = "Open GitHub profile";
-        githubStatus.append(" ", profileLink);
-      });
-  }
-
   // Submit the contact form through Formspree after native and email validation.
   const contactForm = document.querySelector("#contact-form");
   if (contactForm) {
@@ -588,7 +529,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
     const revealTargets = document.querySelectorAll(
-      ".welcome-hero, .page-intro, .profile-panel, .content-section, .contact-grid, .project-card, .portfolio-note, .github-section"
+      ".welcome-hero, .page-intro, .profile-panel, .content-section, .contact-grid, .project-card, .portfolio-note"
     );
     const revealObserver = new IntersectionObserver(function (entries, observer) {
       entries.forEach(function (entry) {
